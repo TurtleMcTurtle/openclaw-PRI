@@ -34,6 +34,10 @@ updates:
       - npm-npmjs
 
   # GitHub Actions
+    ignore:
+      # Keep Node typings on 24.x (no Node 25+)
+      - dependency-name: "@types/node"
+        versions: [">=25"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -125,3 +129,9 @@ updates:
         patterns:
           - "*"
     open-pull-requests-limit: 5
+    ignore:
+      # Keep the Node image on 24.x (no Node 25+)
+      - dependency-name: "node"
+        versions: [">=25"]
+      - dependency-name: "library/node"
+        versions: [">=25"]
